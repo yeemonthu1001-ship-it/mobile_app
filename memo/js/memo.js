@@ -23,7 +23,11 @@ function randomBg() {
 
 // Swal.fire のラッパー：背景画像をランダムに設定し、種類に合わせた音を鳴らす
 function msg(opts) {
-  if (opts.type === "success") playSound("success");
+  if (opts.type === "success") {
+    // 削除が完了したとき（削除ステップ）は trash.mp3、それ以外（保存など）は success.mp3
+    if (String(opts.html).indexOf("削除") !== -1) playSound("trash");
+    else playSound("success");
+  }
   else if (opts.type === "error") {
     // エラーのときは、ボタンのクリック音を止めて error.mp3 だけ鳴らす
     stopSound("click");
@@ -38,8 +42,9 @@ function msg(opts) {
 /*******************************************************/
 /* 効果音（自分で用意した mp3 を使う）                  */
 /*   保存ボタン      → bell.mp3                         */
-/*   削除・全て削除ボタン/ごみ箱 → trash.mp3                      */
 /*   その他のボタン  → click.mp3                        */
+/*   削除の確認ステップ（確認ボックス）→ confirm.mp3    */
+/*   削除の完了ステップ（削除しました）→ trash.mp3      */
 /*   メッセージボックス：成功→success.mp3               */
 /*                       エラー→error.mp3               */
 /*                       確認→confirm.mp3               */
@@ -73,7 +78,7 @@ document.addEventListener("click", function (e) {
   if (e.target.closest("#save")) {
     playSound("bell");
   } else if (e.target.closest("#del, #allClear, .trash")) {
-    playSound("trash");
+    // 削除系は、ボタンを押した時点では鳴らさない（確認ボックスの confirm.mp3 だけ鳴らす）
   } else if (
     e.target.closest(
       "button, input[type='submit'], input[type='button']"

@@ -15,7 +15,6 @@ body {
   /*background-color: rgba(172, 64, 208, 0.6);
   background-blend-mode: soft-light;*/
   background-image: url(../img/purplehouse.jpg);
-  color: var(--purple-dark);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -48,7 +47,6 @@ td {
 /*******************************************************/
 h1 {
   color: rgb(247, 244, 248);
-  text-shadow: 0 2px 6px rgb(221, 202, 220);
 }
 h2 {
   /* color: grey; */
@@ -121,7 +119,7 @@ textarea::placeholder {
 #del:hover,
 #allClear:hover,
 #btn99:hover {
-  background: linear-gradient(135deg, #e8e4ec, #9b59d9, #6a2fb0);
+  background: linear-gradient(135deg, #e0b3ff, #9b59d9, #6a2fb0);
 }
 
 /*table~~~~~~~~~~*/
@@ -130,11 +128,6 @@ table {
   width: 80%;
   margin-left: 3em;
   border-collapse: collapse;
-
-  border-spacing: 0;
-
-  overflow: hidden;
-  box-shadow: 0 4px 14px rgba(120, 80, 180, 0.25);
   opacity: 0.9;
 }
 table th {
@@ -235,6 +228,6 @@ table tr {
   border-radius: 0.3em;
   color: whitesmoke;
   font-size: 1.5em;
-  background: rgb(69, 38, 98);
+  background: rgb(26, 212, 212);
   cursor: pointer; /*カーソルをポインターの形（かたち）にする*/
 }
