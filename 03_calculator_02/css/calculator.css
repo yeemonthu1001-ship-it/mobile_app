@@ -45,6 +45,24 @@ h1 {
   padding-bottom: 23px;/*footer+paddingの高さ*/
   text-align: center;
 }
+.back {
+  text-align: left;
+}
+#btn99 {
+  padding: 0.5em;
+  border-radius: 0.3em;
+  color: whitesmoke;
+  font-size: 1.5em;
+  background: rgb(253, 4, 79);
+  cursor: pointer; /*カーソルをポインターの形（かたち）にする*/
+}
+/* 01-04 add 疑似クラス*/
+#btn99:hover {
+  background: linear-gradient(
+    rgba(255, 0, 0, 0.7) 0%,
+    rgba(0, 0, 255, 0.7) 100%
+  );
+}
 
 .f-container {
   display: flex;
